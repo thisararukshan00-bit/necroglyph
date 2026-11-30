@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Verify language packs on save",
+      "description": "Runs npm run verify when a file under language-packs/ is saved.",
+      "trigger": "PostFileSave",
+      "matcher": "language-packs[\\\\/]",
+      "action": { "type": "command", "command": "npm run verify" },
+      "timeout": 300
+    }
+  ]
+}

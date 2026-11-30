@@ -1,0 +1,96 @@
+/*
+ * Necroglyph haunted-typewriter theme.
+ * palette.ts is the source of truth for the contrast test.
+ * The colour values below and in palette.ts must be kept in sync.
+ */
+:root {
+  --color-bg: #0d0814;
+  --color-surface: #1a1024;
+  --color-text: #f1ead8;
+  --color-text-muted: #b8aec4;
+  --color-accent-orange: #ff8c1a;
+  --color-accent-purple: #4b1d6e;
+  --color-accent-bone: #e8dcc0;
+  --color-focus: #ffb347;
+  --color-error: #ff6b6b;
+  --color-success: #7ddf8a;
+  --color-warning: #ffd166;
+
+  --font-mono: 'Courier Prime', 'Courier New', Courier, monospace;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+textarea,
+output,
+pre,
+.mono {
+  font-family: var(--font-mono);
+}
+
+textarea,
+input,
+select,
+output,
+pre {
+  background: var(--color-surface);
+  color: var(--color-text);
+  /* Bone border keeps >= 3:1 against bg (WCAG 1.4.11). */
+  border: 1px solid var(--color-accent-bone);
+}
+
+label {
+  color: var(--color-accent-bone);
+}
+
+a {
+  color: var(--color-accent-orange);
+}
+
+/* Button text uses --color-bg on the orange accent. */
+button {
+  background: var(--color-accent-orange);
+  color: var(--color-bg);
+  /* Purple border is decorative; the orange fill already identifies the control. */
+  border: 2px solid var(--color-accent-purple);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .char-reveal {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Typewriter character reveal (Req 7.3). The reduced-motion block above
+   uses !important, so it still overrides this animation. */
+@keyframes char-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.char-reveal {
+  animation: char-reveal 120ms ease-out both;
+}

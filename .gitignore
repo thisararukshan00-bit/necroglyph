@@ -1,0 +1,28 @@
+# .kiro must remain tracked — do not add it here
+# The .kiro directory contains Kiro hooks, steering files, MCP config, and specs
+# that are essential to the project and must be committed to version control.
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Coverage reports
+coverage/
+
+# Local environment files — never commit secrets
+.env
+.env.local
+.env.*.local
+
+# OS artefacts
+.DS_Store
+Thumbs.db
+
+# Editor directories
+.vscode/
+.idea/
+
+# TypeScript incremental cache
+*.tsbuildinfo
